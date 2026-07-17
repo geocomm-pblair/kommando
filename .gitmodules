@@ -1,0 +1,3 @@
+[submodule "vendor/platform-infrastructure"]
+	path = vendor/platform-infrastructure
+	url = git@github.com:Geo-Comm/platform-infrastructure.git
