@@ -1,0 +1,37 @@
+[project]
+name = "kommando"
+version = "0.1.0"
+description = "Automation for Kubernetes tasks on AWS"
+readme = "README.md"
+authors = [
+    { name = "Pat Blair", email = "pblair@geo-comm.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.4.2",
+]
+
+[project.scripts]
+kommando = "kommando.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.22",
+]
+
+[tool.ruff]
+line-length = 88
+src = ["src", "tests"]
+extend-exclude = ["vendor"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
